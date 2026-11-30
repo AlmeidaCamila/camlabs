@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cam Labs Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a small studio teasing what it builds
+   IDEA the Cam Labs brand sheet come alive: dark ground, the CA mark, real product screens glowing in violet-blue
+   PICTURE three device mock-ups (laptop, browser, phone) of finished projects floating in a violet-blue glow
+   COLOUR brand: #0F1117 ground, #2A2D36 graphite, #6C5CE7 violet, #4EA8DE blue, #F5F5F7 ink
+   TYPE Poppins throughout (brand typeface), light weight for the "labs" wordmark
+   LAYOUT laptop: logo and promise left, glowing device field right; phone: logo, promise, devices, then teasers */
+:root{color-scheme:dark;--bg:#0F1117;--g2:#2A2D36;--ink:#F5F5F7;--mut:#a5a8b5;--vi:#6C5CE7;--bl:#4EA8DE;--card:#161923;--line:#262a35;--grad:linear-gradient(120deg,#6C5CE7,#4EA8DE)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 'Poppins',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;font-weight:600}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:52px;height:auto;flex:none}
+.wm{line-height:1}
+.wm b{display:block;font-weight:500;font-size:24px;letter-spacing:.02em}
+.wm span{display:block;font-weight:300;font-size:15px;letter-spacing:.55em;color:#8e84f0}
+nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+nav ul a{text-decoration:none;font-size:15px;color:var(--mut)}
+nav ul a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--grad);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:12px;font-size:15px;border:0}
+.btn:hover{filter:brightness(1.1)}
+.ghost{display:inline-block;border:1px solid #3a3f4d;text-decoration:none;font-weight:500;padding:12px 20px;border-radius:12px;font-size:15px}
+.ghost:hover{border-color:var(--vi)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,4.6vw,58px);margin:22px 0 18px}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:17px;max-width:32em;margin-bottom:28px}
+.kick{font-size:13px;letter-spacing:.32em;color:var(--mut)}
+.rule{width:56px;height:2px;background:var(--vi);margin-top:16px}
+.field{position:relative;min-height:540px;border-radius:24px;overflow:hidden;background:radial-gradient(60% 55% at 35% 40%,rgba(108,92,231,.55),transparent 70%),radial-gradient(50% 50% at 80% 75%,rgba(78,168,222,.45),transparent 70%),#141724;border:1px solid var(--line)}
+.field::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.dev{position:absolute;z-index:1;border-radius:12px;overflow:hidden;font-size:11px;line-height:1.35;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.laptop{left:6%;top:8%;width:70%;border:8px solid #050608;border-bottom-width:14px;background:#fff;color:#151515}
+.browser{right:5%;bottom:8%;width:50%;background:#fff;color:#151515}
+.phone{left:6%;bottom:5%;width:29%;max-width:200px;border:7px solid #050608;border-radius:26px;background:#0f0f10;color:#f4f1ea}
+.bar{display:flex;gap:5px;align-items:center;background:#ececec;padding:7px 9px}
+.bar i{width:8px;height:8px;border-radius:50%;background:#c9c9c9}
+.bar span{margin-left:8px;background:#fff;border-radius:6px;padding:2px 8px;color:#777;font-size:10px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* gestión screen */
+.tb{display:grid;grid-template-columns:78px minmax(0,1fr)}
+.tb aside{background:#16202b;color:#cfd8e3;padding:9px 7px;display:grid;gap:5px;align-content:start;font-size:10px}
+.tb aside b{color:#fff;font-size:11px;margin-bottom:4px}
+.tb aside span{padding:3px 5px;border-radius:5px}
+.tb aside .on{background:#c0392b;color:#fff}
+.tb main{padding:9px 10px}
+.tb h4{font-size:12px;margin-bottom:6px;display:flex;justify-content:space-between;font-weight:600}
+.tb h4 em{font-style:normal;color:#777;font-weight:400}
+.tr{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.2fr) minmax(0,.6fr) auto;gap:6px;align-items:center;padding:5px 0;border-top:1px solid #eee}
+.tr.h{color:#888;font-size:9.5px;border:0}
+.pill{font-size:9px;font-weight:600;padding:2px 6px;border-radius:999px;white-space:nowrap}
+.p-ok{background:#e3f5ea;color:#1f9d55}.p-val{background:#fff3dc;color:#c27a00}.p-cur{background:#e7eefb;color:#2d5fc4}.p-no{background:#fde8e6;color:#c0392b}
+/* europa screen: navy + gold hero of the real site */
+.eu{background:#1B3A75;color:#fff;text-align:center;padding:14px 12px 16px;position:relative;overflow:hidden}
+.eu::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:18px 18px}
+.eu>*{position:relative}
+.eu svg.lm{width:38px;height:38px;display:block;margin:0 auto 6px}
+.eu .k{font-size:7px;letter-spacing:.3em;color:#DFC27E;text-transform:uppercase}
+.eu h5{font-family:Georgia,serif;font-size:16px;font-weight:600;margin:3px 0 4px;line-height:1.15}
+.eu p{font-size:8.5px;color:rgba(255,255,255,.78);max-width:240px;margin:0 auto 8px}
+.rt{display:flex;align-items:center;gap:6px;max-width:170px;margin:0 auto 9px;font-size:7px;color:rgba(255,255,255,.75)}
+.rt b{width:22px;height:22px;border:1px solid rgba(201,162,75,.6);border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-weight:400;font-size:7.5px;color:#fff;flex:none}
+.rt i{flex:1;border-top:1.5px dotted #DFC27E}
+.eb{display:flex;gap:5px;justify-content:center}
+.eb span{background:#C9A24B;color:#122A57;border-radius:999px;padding:3px 10px;font-size:8px;font-weight:600}
+.eb span+span{background:none;border:1px solid rgba(255,255,255,.45);color:#fff}
+/* barbería screen: same look as the booking demo */
+.ph{padding:12px 9px}
+.ph .bl{width:30px;height:30px;border-radius:50%;border:1.5px solid #d4a84b;color:#d4a84b;display:grid;place-items:center;margin:0 auto 4px;font-weight:700;font-size:11px}
+.ph h6{text-align:center;font-size:13px;letter-spacing:.06em;font-weight:700;margin-bottom:8px}
+.sv{display:flex;justify-content:space-between;background:#18181a;border:1px solid #2c2c30;border-radius:8px;padding:5px 7px;margin-bottom:4px;font-size:10px}
+.sv.s{border-color:#d4a84b;background:#221d12}
+.sv b{color:#f0c96a;font-weight:600}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:8px 0}
+.slots span{background:#18181a;border:1px solid #2c2c30;border-radius:6px;text-align:center;padding:4px 0;font-size:10px}
+.slots .s{border-color:#d4a84b;color:#f0c96a;background:#221d12}
+.go{background:#d4a84b;color:#1a1400;text-align:center;border-radius:8px;padding:6px 0;font-weight:700;font-size:10.5px}
+/* campus screen */
+.cp{display:grid;grid-template-columns:86px minmax(0,1fr)}
+.cp aside{background:#12141c;color:#c9cbe0;padding:9px 7px;display:grid;gap:5px;align-content:start;font-size:10px}
+.cp aside b{color:#fff;font-size:11px;margin-bottom:4px}
+.cp aside span{padding:3px 5px;border-radius:5px}
+.cp aside .on{background:#6C5CE7;color:#fff}
+.cp main{padding:10px}
+.cp h4{font-size:12px;font-weight:600;margin-bottom:2px}
+.cp .wk{color:#777;font-size:10px;margin-bottom:8px}
+.md{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:3px 8px;align-items:center;font-size:10px;margin-bottom:6px}
+.md i{grid-column:1/-1;height:5px;border-radius:5px;background:#eceaf8;overflow:hidden;display:block}
+.md i u{display:block;height:100%;background:linear-gradient(90deg,#6C5CE7,#4EA8DE)}
+.md em{font-style:normal;color:#777;text-align:right}
+/* teasers */
+.sec-h{font-size:clamp(30px,3.6vw,44px);margin-bottom:10px}
+.sec-p{color:var(--mut);max-width:38em;margin-bottom:36px}
+.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
+.tile:hover{border-color:#4b4f8f}
+.tile .shot{position:relative;height:250px;background:radial-gradient(70% 70% at 50% 30%,rgba(108,92,231,.35),transparent 70%),#121521;display:grid;place-items:center;padding:20px;overflow:hidden}
+.tile .shot .dev{position:static;width:100%}
+.tile .shot .phone{width:46%;max-width:170px;transform:translateY(34px)}
+.tile .txt{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{font-size:13px;color:var(--bl);font-weight:500}
+.tile h3{font-size:22px}
+.tile p{color:var(--mut);font-size:15px;flex:1}
+.tile a.more{font-weight:600;font-size:15px;text-decoration:none;color:#9d93ff;margin-top:6px}
+.tile a.more:hover{color:#fff}
+.more-card{border-style:dashed;justify-content:center;align-items:flex-start;padding:28px}
+/* pillars */
+.pil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:36px}
+.pil svg{width:38px;height:38px;stroke:url(#gr);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}
+.pil h3{font-size:17px;font-weight:600;margin-bottom:4px}
+.pil p{color:var(--mut);font-size:14px}
+.close{background:linear-gradient(135deg,rgba(108,92,231,.22),rgba(78,168,222,.14));border-top:1px solid var(--line)}
+.close .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.close h2{font-size:clamp(32px,4.4vw,54px)}
+.close p{color:var(--mut);margin-top:14px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mut)}
+@media(max-width:960px){.hero{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.tile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tile .shot{height:100%;min-height:240px}.pil{grid-template-columns:repeat(2,minmax(0,1fr))}.close .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){nav ul{display:none}.field{min-height:390px}.laptop{width:84%;left:8%;top:6%}.browser{display:none}.phone{width:38%}.tile{display:flex}.tile .shot{height:230px;min-height:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6C5CE7"/><stop offset="1" stop-color="#4EA8DE"/></linearGradient></defs></svg>
+
+<div class="band" style="padding-block:20px"><nav class="in">
+  <a class="logo" href="#inicio" aria-label="Cam Labs">
+    <svg viewBox="0 0 100 70"><path d="M52 12 A26 26 0 1 0 38 62" stroke="url(#gr)" stroke-width="7" fill="none" stroke-linecap="butt"/><path d="M38 62 L62 18 L86 62" stroke="url(#gr)" stroke-width="7" fill="none" stroke-linejoin="miter"/><circle cx="62" cy="52" r="5" fill="#6C5CE7"/></svg>
+    <span class="wm"><b>CAM</b><span>labs</span></span>
+  </a>
+  <ul><li><a href="#proyectos">Proyectos</a></li><li><a href="#como">Cómo trabajamos</a></li><li><a href="#contacto">Contacto</a></li></ul>
+</nav></div>
+
+<section class="band" id="inicio" style="padding-top:clamp(16px,3vw,40px)"><div class="in hero">
+  <div>
+    <div class="kick">SOLUCIONES DIGITALES A MEDIDA</div>
+    <div class="rule"></div>
+    <h1>Ideas que resuelven. <em>Soluciones que impulsan.</em></h1>
+    <p>Diseñamos y programamos sitios web, sistemas y automatizaciones para negocios que quieren trabajar mejor. Del papel al digital, pensado para cada necesidad.</p>
+    <div class="acts"><a class="btn" href="#proyectos">Ver proyectos</a><a class="ghost" href="#contacto">Hablemos de tu proyecto</a></div>
+  </div>
+  <div class="field" aria-label="Pantallas de proyectos de Cam Labs">
+    <div class="dev laptop" data-m="gestion"></div>
+    <div class="dev browser" data-m="europa"></div>
+    <div class="dev phone" data-m="barber"></div>
+  </div>
+</div></section>
+
+<section class="band" id="proyectos"><div class="in">
+  <h2 class="sec-h">Algunos de nuestros proyectos</h2>
+  <p class="sec-p">Una muestra de lo que construimos. Cada proyecto empezó con un problema concreto de un negocio o una institución.</p>
+  <div class="grid3">
+    <article class="tile">
+      <div class="shot"><div class="dev laptop" data-m="gestion" style="border-width:7px 7px 12px"></div></div>
+      <div class="txt"><span class="tag">Sistema de gestión · Proyecto voluntario</span><h3>Tablón de Guardia, para un cuartel de bomberos</h3>
+      <p>Lo hicimos de forma voluntaria, para colaborar con bomberos que todos los días salen a ayudar a los demás. Las tareas del cuartel pasaron de planillas en papel y Excel a una plataforma web: se asignan por sección y responsable, se validan y se puntúan, y el inventario de cada unidad avisa solo si falta algo. Hoy está en uso.</p>
+      <a class="more" href="https://lnkd.in/p/d-fpHYJ8">Conocé la historia →</a></div>
+    </article>
+    <article class="tile">
+      <div class="shot"><div class="dev browser" data-m="europa"></div></div>
+      <div class="txt"><span class="tag">Sitio institucional</span><h3>Europa Conecta</h3>
+      <p>Sitio institucional para un instituto de cooperación cultural entre Europa y Mar del Plata: identidad propia, secciones de propuesta, equipo y contacto, listo para crecer con noticias y eventos.</p>
+      <a class="more" href="#contacto">Quiero algo así →</a></div>
+    </article>
+    <article class="tile">
+      <div class="shot"><div class="dev phone" data-m="barber"></div></div>
+      <div class="txt"><span class="tag">Turnos online</span><h3>Bacanos Barbershop</h3>
+      <p>Reservas las 24 horas: el cliente saca turno solo y el dueño lo confirma desde su WhatsApp, con un toque. Sin llamadas ni mensajes sin responder.</p>
+      <a class="more" href="https://claude.ai/artifact/X8eBLGt2RxFXhePKxXhPbm">Probá cómo funciona →</a></div>
+    </article>
+    <article class="tile">
+      <div class="shot"><div class="dev browser" data-m="campus"></div></div>
+      <div class="txt"><span class="tag">Plataforma educativa</span><h3>Campus de Electrónica autogestionado</h3>
+      <p>Un campus online para aprender a tu ritmo: 26 semanas para aprender electrónica, Arduino, ESP32, robótica, IoT y domótica, con lecciones, laboratorio, evaluaciones y portfolio propio.</p>
+      <a class="more" href="#contacto">Quiero algo así →</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="como" style="padding-top:0"><div class="in">
+  <div class="pil">
+    <div><svg viewBox="0 0 24 24"><path d="M9 3h6v3a2 2 0 1 0 0 4v0h3v6h-3a2 2 0 1 0-4 0H6v-5a2 2 0 1 0 0-4V3z"/></svg><h3>A medida</h3><p>Soluciones pensadas para cada necesidad, no plantillas genéricas.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Confianza</h3><p>Transparencia y compromiso en cada proyecto, de principio a fin.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><h3>Innovación</h3><p>Tecnología que simplifica y transforma el día a día.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 20V14M10 20V10M16 20V12M22 20V6M3 9l6-5 5 4 7-5"/></svg><h3>Resultados</h3><p>Enfoque en lo que realmente importa para tu negocio.</p></div>
+  </div>
+</div></section>
+
+<section class="band close" id="contacto"><div class="in">
+  <div><h2>¿Tenés una idea o un problema para resolver?</h2><p>Contanos qué necesitás y te armamos una propuesta sin compromiso.</p></div>
+  <div class="acts"><a class="btn" href="https://wa.me/5492235636186">Escribinos por WhatsApp</a><a class="ghost" href="https://lnkd.in/p/d-fpHYJ8">LinkedIn</a></div>
+</div></section>
+<div class="band" style="padding-block:22px"><footer class="in"><span>© 2026 CAM labs · Soluciones digitales a medida</span><span>WhatsApp: 223 563-6186</span></footer></div>
+
+<script>
+{
+function mark(){
+  let st='';for(let i=0;i<12;i++){const a=(-90+i*30)*Math.PI/180;st+=`<circle cx="${(100+78*Math.cos(a)).toFixed(1)}" cy="${(100+78*Math.sin(a)).toFixed(1)}" r="6" fill="#F4C948"/>`}
+  return `<svg class="lm" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#1B3A75"/><circle cx="100" cy="100" r="92" fill="#fff"/><circle cx="100" cy="100" r="89" fill="#C9A24B"/><circle cx="100" cy="100" r="84" fill="#fff"/><circle cx="100" cy="100" r="80" fill="#1B3A75"/>${st}<g stroke="#F4C948" fill="none" stroke-linecap="round"><line x1="78" y1="92" x2="78" y2="130" stroke-width="4"/><line x1="122" y1="92" x2="122" y2="130" stroke-width="4"/><line x1="52" y1="130" x2="148" y2="130" stroke-width="4"/><path d="M52,122 Q65,100 78,92 Q100,108 122,92 Q135,100 148,122" stroke-width="3"/><path d="M45,141 Q60,136 75,141 T105,141 T135,141 T155,141" stroke-width="3"/></g></svg>`;
+}
+const rows=[['Revisión Unidad 4','Díaz','vie','Por validar','val'],['Carga de equipos','Ruiz','jue','Aprobada','ok'],['Limpieza de móvil','Sosa','sáb','En curso','cur'],['Control de mangueras','Gil','vie','Rechazada','no'],['Inventario Unidad 2','Paz','dom','En curso','cur']];
+const T={
+gestion:`<div class="tb"><aside><b>🚒 Tablón</b><span class="on">Tareas</span><span>Inventario</span><span>Novedades</span><span>Usuarios</span><span>Puntaje</span></aside><main><h4>Tareas de la semana <em>Sección A</em></h4><div class="tr h"><span>Tarea</span><span>Responsable</span><span>Vence</span><span>Estado</span></div>${rows.map(r=>`<div class="tr"><span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span><span class="pill p-${r[4]}">${r[3]}</span></div>`).join('')}</main></div>`,
+europa:`<div class="bar"><i></i><i></i><i></i><span>europaconecta</span></div><div class="eu">${mark()}<div class="k">Instituto de cooperación cultural</div><h5>Crear puentes entre culturas</h5><p>Acercamos comunidades, instituciones y personas entre Europa y Mar del Plata.</p><div class="rt"><b>EU</b><i></i><b>MDP</b></div><div class="eb"><span>Conocer más</span><span>Contactanos</span></div></div>`,
+campus:`<div class="bar"><i></i><i></i><i></i><span>campus de electrónica</span></div><div class="cp"><aside><b>Campus</b><span class="on">Mi progreso</span><span>Lecciones</span><span>Laboratorio</span><span>Evaluaciones</span><span>Portfolio</span></aside><main><h4>Semana 9 de 26</h4><div class="wk">Próxima lección: sensores con ESP32</div>${[['Electrónica básica',100],['Arduino',85],['ESP32',40],['Robótica',10],['IoT y domótica',0]].map(m=>`<div class="md"><span>${m[0]}</span><em>${m[1]}%</em><i><u style="width:${m[1]}%"></u></i></div>`).join('')}</main></div>`,
+barber:`<div class="ph"><div class="bl">BB</div><h6>BACANOS BARBERSHOP</h6>${[['Corte','$ 15.000',0],['Barba','$ 12.000',0],['Corte + Barba','$ 22.000',1]].map(s=>`<div class="sv${s[2]?' s':''}"><span>${s[0]}</span><b>${s[1]}</b></div>`).join('')}<div class="slots">${['10:00','10:30','11:00','11:30','15:00','15:30'].map((t,i)=>`<span class="${i===3?'s':''}">${t}</span>`).join('')}</div><div class="go">Confirmar turno</div></div>`
+};
+document.querySelectorAll('[data-m]').forEach(el=>{el.innerHTML=T[el.dataset.m]});
+}
+</script>
+</body>
+</html>
